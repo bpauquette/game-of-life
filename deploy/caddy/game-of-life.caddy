@@ -50,6 +50,10 @@
 }
 
 localhost {
+	# Enable access events for the shared filtered logger only.
+	log {
+		output discard
+	}
 	encode gzip
 	header {
 		X-Frame-Options "DENY"
@@ -71,6 +75,10 @@ localhost {
 }
 
 react-blue.localhost {
+	# Enable access events for the shared filtered logger only.
+	log {
+		output discard
+	}
 	handle_path /api/* {
 		uri strip_prefix /api
 		reverse_proxy gol-backend-blue:55000
@@ -86,6 +94,10 @@ react-blue.localhost {
 }
 
 react-green.localhost {
+	# Enable access events for the shared filtered logger only.
+	log {
+		output discard
+	}
 	handle_path /api/* {
 		uri strip_prefix /api
 		reverse_proxy gol-backend-green:55000
@@ -101,11 +113,19 @@ react-green.localhost {
 }
 
 backend-blue.localhost {
+	# Enable access events for the shared filtered logger only.
+	log {
+		output discard
+	}
 	reverse_proxy gol-backend-blue:55000
 	tls internal
 }
 
 backend-green.localhost {
+	# Enable access events for the shared filtered logger only.
+	log {
+		output discard
+	}
 	reverse_proxy gol-backend-green:55000
 	tls internal
 }
